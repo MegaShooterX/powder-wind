@@ -3,60 +3,54 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Vento e Pólvora (Powder Wind): aventura de navios piratas. Um jogo da Praia Apps.">
+<meta name="description" content="Vento e Pólvora (Powder Wind): batalhas navais, comércio, o Kraken e um mapa em pedaços. Para Android e Windows.">
+<meta property="og:title" content="Vento e Pólvora · Powder Wind">
+<meta property="og:description" content="Batalhas navais, comércio, o Kraken e um mapa em pedaços.">
+<meta property="og:image" content="https://megashooterx.github.io/powder-wind/capa.png">
+<meta property="og:url" content="https://megashooterx.github.io/powder-wind/">
 <title>Vento e Pólvora · Powder Wind</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;900&family=Nunito+Sans:wght@400;600&display=swap">
+<link rel="icon" href="icone.png">
 <style>
-/* A plain reading page in the game's sea colors: one column, the policy in Portuguese, then in English. */
-:root {
-	--bg: #f3f8fa;
-	--fg: #14303d;
-	--muted: #4f6a76;
-	--line: #cfe0e7;
-	--accent: #0e7a8f;
-	--card: #ffffff;
-	--display: 'Nunito', system-ui, sans-serif;
-	--body: 'Nunito Sans', system-ui, sans-serif;
-}
-@media (prefers-color-scheme: dark) {
-	:root:not([data-theme="light"]) { --bg: #0b1d25; --fg: #e3f0f4; --muted: #9db6c0; --line: #1f3a46; --accent: #5cc9d9; --card: #102833; color-scheme: dark; }
-}
-:root[data-theme="dark"] { --bg: #0b1d25; --fg: #e3f0f4; --muted: #9db6c0; --line: #1f3a46; --accent: #5cc9d9; --card: #102833; color-scheme: dark; }
-body { background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 16px; line-height: 1.6; }
-.pagina { max-width: 44rem; margin: 0 auto; padding-block: 2.5rem 4rem; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: flex; flex-direction: column; gap: 2.5rem; }
-header { display: flex; flex-direction: column; gap: .35rem; }
-.marca { font-family: var(--display); font-weight: 800; font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
-h1 { font-family: var(--display); font-weight: 900; font-size: clamp(1.8rem, 5vw, 2.4rem); line-height: 1.1; margin: 0; text-wrap: balance; }
-.data { color: var(--muted); font-size: .9rem; margin: 0; }
-nav { display: flex; gap: .75rem; flex-wrap: wrap; font-size: .9rem; }
-nav a { color: var(--accent); font-weight: 600; }
-section { display: flex; flex-direction: column; gap: 1rem; }
-h2 { font-family: var(--display); font-weight: 800; font-size: 1.35rem; margin: 0; padding-bottom: .5rem; border-bottom: 1px solid var(--line); }
-h3 { font-family: var(--display); font-weight: 800; font-size: 1.02rem; margin: 0; }
-.item { display: flex; flex-direction: column; gap: .25rem; }
-.item p { margin: 0; }
-.contato { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 1rem 1.1rem; display: flex; flex-direction: column; gap: .2rem; }
-.contato .rotulo { font-size: .8rem; color: var(--muted); }
-.contato .email { font-weight: 600; user-select: all; word-break: break-all; }
-a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+:root { --bg: #170d0b; --card: #231412; --fg: #f4e6cc; --muted: #c3ad8c; --brass: #b0843e; --wine: #6d1d1a; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 system-ui, sans-serif; }
+main { max-width: 56rem; margin: 0 auto; padding: 1.5rem 16px 4rem; display: flex; flex-direction: column; gap: 2rem; }
+img { max-width: 100%; height: auto; display: block; border-radius: 6px; }
+h1 { position: absolute; left: -9999px; }
+h2 { margin: 0 0 .5rem; font-size: 1.2rem; border-bottom: 2px solid var(--brass); padding-bottom: .4rem; }
+p { margin: 0 0 .8rem; }
+.lojas { display: flex; flex-wrap: wrap; gap: .75rem; justify-content: center; }
+.lojas a { background: var(--wine); border: 1px solid var(--brass); color: var(--fg); text-decoration: none; font-weight: 700; padding: .8rem 1.4rem; border-radius: 4px; }
+.fotos { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: .75rem; }
+.en { color: var(--muted); }
+footer { border-top: 1px solid var(--brass); padding-top: 1rem; font-size: .9rem; color: var(--muted); }
+a { color: var(--brass); }
+.email { user-select: all; word-break: break-all; }
 </style>
-<style>.links { display: flex; flex-direction: column; gap: .5rem; } .links a { color: var(--accent); font-weight: 600; } .capa { width: 100%; height: auto; border-radius: 10px; }</style>
 </head>
 <body>
-<main class="pagina">
-	<header>
-		<span class="marca">Praia Apps</span>
-		<h1>Vento e Pólvora</h1>
-		<p>Comece num escaler e conquiste os mares: combate naval, comércio entre portos, tripulação, fortes e colônias. Para Android e Windows.</p>
-		<p lang="en">Powder Wind: start in a small boat and conquer the seas: naval battles, trade, crew, forts and colonies. For Android and Windows. Currently in Portuguese.</p>
-	</header>
-	<img class="capa" src="capa.png" alt="Vento e Pólvora">
-	<section class="links">
-		<a href="privacidade.html">Política de privacidade · Privacy policy</a>
+<main>
+	<h1>Vento e Pólvora</h1>
+	<img src="capa.png" width="1024" height="500" alt="Vento e Pólvora: um navio negro contra o poente">
+	<nav class="lojas">
+		<a href="https://play.google.com/store/apps/details?id=br.praiapirate.jogo">Baixar no Android · Get it on Android</a>
+		<a href="https://apps.microsoft.com/detail/9P35JKWJMMHL">Baixar no Windows · Get it on Windows</a>
+	</nav>
+	<section>
+		<h2>Faça seu nome no mar</h2>
+		<p>Você herda um escaler, seiscentas moedas e uma pergunta: onde está o velho Barreto? Solte a bordada, aborde ou exija a rendição, compre barato e venda caro, troque o escaler por um galeão e siga uma carta cortada em quatro. E algo enorme sobe do fundo.</p>
+		<p class="en" lang="en">Powder Wind: you inherit a skiff, six hundred coins and one question. Fire broadsides, board or demand surrender, trade between ports, work your way up to a galleon and follow a torn map. Something huge rises from the deep.</p>
 	</section>
-		<div class="contato"><span class="rotulo">Contato · Contact</span><span class="email">rhuangpc@gmail.com</span></div>
-
+	<section class="fotos">
+		<img src="foto-1.jpg" width="1920" height="1080" loading="lazy" alt="Bordadas de perto, fumaça e fogo">
+		<img src="foto-2.jpg" width="1920" height="1080" loading="lazy" alt="O Kraken sobe do fundo">
+		<img src="foto-3.jpg" width="1920" height="1080" loading="lazy" alt="Compre barato, venda caro">
+		<img src="foto-4.jpg" width="1920" height="1080" loading="lazy" alt="Erga o seu refúgio">
+	</section>
+	<footer>
+		Praia Apps · <a href="privacidade.html">Política de privacidade · Privacy policy</a><br>
+		Contato · Contact: <span class="email">rhuangpc@gmail.com</span>
+	</footer>
 </main>
 </body>
 </html>
