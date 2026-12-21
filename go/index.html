@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Powder Wind – play free</title><meta name="robots" content="noindex">
+<link rel="icon" href="../img/favicon.png" type="image/png"><link rel="stylesheet" href="../assets/site.css">
+<script>
+(function () {
+  var c = {"ms": "https://apps.microsoft.com/detail/9P35JKWJMMHL", "play": "", "base": "https://megashooterx.github.io/powder-wind/"}, q = new URLSearchParams(location.search), s = (q.get('s') || 'site').replace(/[^a-z0-9_-]/gi, '').slice(0, 24);
+  var ua = navigator.userAgent, l = (navigator.language || 'en').slice(0, 2).toLowerCase();
+  var home = c.base + (l === 'pt' ? 'pt/' : l === 'es' ? 'es/' : '') + '#download', to = home;
+  if (/Android/i.test(ua) && c.play) to = c.play + '&referrer=' + encodeURIComponent('utm_source=' + s + '&utm_medium=social');
+  else if (/Windows NT/i.test(ua)) to = c.ms + '?cid=' + s;
+  location.replace(to);
+})();
+</script></head>
+<body><main class="page" style="text-align:center"><img src="../img/icon.png" alt="" width="128" height="128" style="margin:0 auto 24px;border-radius:24px">
+<p class="lead" style="margin:0 auto 24px">Taking you to the store…</p><a class="btn primary" href="../index.html#download">Open the game page</a></main></body></html>
