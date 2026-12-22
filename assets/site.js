@@ -1,4 +1,5 @@
-// Interação do hotsite: vídeo do topo, brasas, trailer, abas, cartazes, carta com zoom, caça aos pedaços, vídeos em pé e galeria.
+// Interação do site: barra do topo, vídeo de abertura, brasas, trailer, vídeos que tocam ao aparecer, abas, senhores, carta com zoom,
+// caça aos pedaços, vídeos em pé e galeria.
 (function () {
   var d = document, root = d.documentElement;
   root.classList.add('js');
@@ -17,6 +18,19 @@
     if (!toast) return;
     toast.textContent = texto; toast.classList.add('on');
     clearTimeout(toastT); toastT = setTimeout(function () { toast.classList.remove('on'); }, 3200);
+  }
+
+  // barra do topo: transparente em cima do vídeo, sólida depois; no celular, o menu abre e fecha
+  var topo = d.getElementById('topo'), nav = d.getElementById('nav'), menu = d.getElementById('menu-b');
+  if (topo) {
+    var marcar = function () { topo.classList.toggle('solida', window.scrollY > 30); };
+    marcar(); addEventListener('scroll', marcar, { passive: true });
+  }
+  if (menu && nav) {
+    var abrir = function (sim) { nav.classList.toggle('aberto', sim); menu.setAttribute('aria-expanded', sim ? 'true' : 'false'); if (sim && topo) topo.classList.add('solida'); };
+    menu.addEventListener('click', function () { abrir(!nav.classList.contains('aberto')); });
+    nav.addEventListener('click', function (e) { if (e.target.closest('a')) abrir(false); });
+    d.addEventListener('keydown', function (e) { if (e.key === 'Escape') abrir(false); });
   }
 
   // vídeo do topo: em pé no celular, deitado no resto
@@ -56,14 +70,32 @@
     requestAnimationFrame(quadro);
   }
 
-  // trailer: o botão do topo leva até ele e já toca; o vídeo do topo descansa enquanto o trailer roda
-  var trailer = d.getElementById('trailer-video');
+  // trailer: o botão grande (ou o do topo) toca; o vídeo do topo descansa enquanto o trailer roda
+  var trailer = d.getElementById('trailer-video'), tocarTrailer = d.getElementById('tocar-trailer');
   if (trailer) {
-    all('a.ver').forEach(function (a) {
-      a.addEventListener('click', function () { var p = trailer.play(); if (p && p.catch) p.catch(function () {}); });
-    });
+    var rodar = function () {
+      trailer.controls = true; if (tocarTrailer) tocarTrailer.hidden = true;
+      var p = trailer.play(); if (p && p.catch) p.catch(function () {});
+    };
+    if (tocarTrailer) tocarTrailer.addEventListener('click', rodar);
+    all('a.ver').forEach(function (a) { a.addEventListener('click', rodar); });
     trailer.addEventListener('play', function () { if (hero) hero.pause(); });
     trailer.addEventListener('pause', function () { if (hero && hero.src) { var p = hero.play(); if (p && p.catch) p.catch(function () {}); } });
+  }
+
+  // vídeos curtos das seções: carregam e tocam (mudos) só enquanto aparecem na tela
+  var curtos = all('video[data-auto]');
+  if (curtos.length && !calmo && !economia && 'IntersectionObserver' in window) {
+    var olho = new IntersectionObserver(function (itens) {
+      itens.forEach(function (e) {
+        var v = e.target;
+        if (e.isIntersecting) {
+          if (!v.src) v.src = v.dataset.auto;
+          var p = v.play(); if (p && p.catch) p.catch(function () {});
+        } else if (v.src) { v.pause(); }
+      });
+    }, { rootMargin: '120px 0px', threshold: 0.15 });
+    curtos.forEach(function (v) { olho.observe(v); });
   }
 
   // fumaça de canhão nos botões das lojas
@@ -121,9 +153,9 @@
     });
     inteira.addEventListener('click', function () { carta.classList.remove('foco'); irPara(cheio); inteira.hidden = true; });
     var primeiro = carta.querySelector('.mar'); if (primeiro) primeiro.classList.add('sel');
-    // cartaz de procurado: abre o mar daquele senhor
-    all('.cartaz').forEach(function (c) {
-      c.addEventListener('click', function () { var m = carta.querySelector('.mar[data-mar="' + c.dataset.mar + '"]'); if (m) escolher(m); });
+    // "ver este mar na carta", na fala de um senhor: abre o mar dele
+    all('[data-ir-mar]').forEach(function (c) {
+      c.addEventListener('click', function () { var m = carta.querySelector('.mar[data-mar="' + c.dataset.irMar + '"]'); if (m) escolher(m); });
     });
   }
 
