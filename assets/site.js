@@ -1,5 +1,5 @@
 // Interação do site: barra do topo, vídeo de abertura, brasas, trailer, vídeos que tocam ao aparecer, abas, senhores, carta com zoom,
-// caça aos pedaços, vídeos em pé e galeria.
+// caça aos pedaços, vídeos em pé, faixas que se arrastam com o mouse e galeria.
 (function () {
   var d = document, root = d.documentElement;
   root.classList.add('js');
@@ -225,6 +225,75 @@
         fig.classList.add('on');
       } else { v.pause(); fig.classList.remove('on'); }
     });
+  });
+
+  // imagem, vídeo e link não saem arrastados da página
+  d.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+  // faixas horizontais: no mouse, pegar e arrastar, com embalo e parada no item; no toque, a rolagem do próprio aparelho
+  all('.pilares, .rostos, .navios .lista, .atos, .reels').forEach(function (faixa) {
+    var dedo = null, x0 = 0, s0 = 0, andou = false, soltouEm = 0, rastro = [], anim = 0, encaixa = false;
+    function medir() {
+      if (faixa.classList.contains('pegou')) return;
+      faixa.classList.toggle('arrasta', faixa.scrollWidth > faixa.clientWidth + 2);
+      encaixa = (getComputedStyle(faixa).scrollSnapType || '').indexOf('x') >= 0;
+    }
+    function fim() { return Math.max(0, faixa.scrollWidth - faixa.clientWidth); }
+    // onde a faixa para: no item mais perto do alvo, centrado como o encaixe da própria faixa
+    function parada(alvo) {
+      alvo = Math.max(0, Math.min(fim(), alvo));
+      if (!encaixa) return alvo;
+      var caixa = faixa.getBoundingClientRect(), melhor = alvo, menor = Infinity;
+      Array.prototype.forEach.call(faixa.children, function (item) {
+        var r = item.getBoundingClientRect();
+        var pos = Math.max(0, Math.min(fim(), r.left - caixa.left + faixa.scrollLeft + r.width / 2 - faixa.clientWidth / 2));
+        if (Math.abs(pos - alvo) < menor) { menor = Math.abs(pos - alvo); melhor = pos; }
+      });
+      return melhor;
+    }
+    function deslizar(ate) {
+      cancelAnimationFrame(anim);
+      var de = faixa.scrollLeft, ms = Math.max(240, Math.min(720, Math.abs(ate - de) * 1.5)), t0 = performance.now();
+      if (calmo || Math.abs(ate - de) < 1) { faixa.scrollLeft = ate; faixa.classList.remove('pegou'); return; }
+      (function passo(agora) {
+        var k = Math.min(1, Math.max(0, (agora - t0) / ms));
+        faixa.scrollLeft = de + (ate - de) * (1 - Math.pow(1 - k, 3));
+        if (k < 1) anim = requestAnimationFrame(passo); else faixa.classList.remove('pegou');
+      })(t0);
+    }
+    function soltar(e) {
+      if (e.pointerId !== dedo) return;
+      dedo = null;
+      if (!andou) { if (faixa.classList.contains('pegou')) deslizar(parada(faixa.scrollLeft)); return; }
+      soltouEm = performance.now();
+      // embalo: a velocidade dos últimos instantes leva a faixa um pouco adiante, no máximo uma tela
+      var a = rastro[0], b = rastro[rastro.length - 1], v = 0, tela = faixa.clientWidth;
+      if (b.t > a.t && e.timeStamp - b.t < 90) v = (b.x - a.x) / (b.t - a.t);
+      deslizar(parada(faixa.scrollLeft - Math.max(-tela, Math.min(tela, v * 280))));
+    }
+    faixa.addEventListener('pointerdown', function (e) {
+      if (e.pointerType !== 'mouse' || e.button !== 0 || !faixa.classList.contains('arrasta')) return;
+      cancelAnimationFrame(anim);
+      dedo = e.pointerId; x0 = e.clientX; s0 = faixa.scrollLeft; andou = false; rastro = [{ x: e.clientX, t: e.timeStamp }];
+    });
+    faixa.addEventListener('pointermove', function (e) {
+      if (e.pointerId !== dedo) return;
+      if (!(e.buttons & 1)) { soltar(e); return; }   // o botão foi solto fora da faixa
+      if (!andou) {
+        if (Math.abs(e.clientX - x0) < 6) return;
+        andou = true; faixa.classList.add('pegou');
+        try { faixa.setPointerCapture(dedo); } catch (erro) {}
+      }
+      faixa.scrollLeft = s0 - (e.clientX - x0);
+      rastro.push({ x: e.clientX, t: e.timeStamp }); if (rastro.length > 5) rastro.shift();
+    });
+    faixa.addEventListener('pointerup', soltar);
+    faixa.addEventListener('pointercancel', soltar);
+    // o clique que vem logo depois de arrastar não aciona o item que estava debaixo do cursor
+    faixa.addEventListener('click', function (e) {
+      if (performance.now() - soltouEm < 320) { e.preventDefault(); e.stopPropagation(); }
+    }, true);
+    medir(); addEventListener('resize', medir); addEventListener('load', medir);
   });
 
   // galeria em tela cheia
