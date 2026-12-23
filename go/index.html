@@ -4,7 +4,7 @@
 <link rel="icon" href="../img/favicon.png" type="image/png"><link rel="stylesheet" href="../assets/site.css">
 <script>
 (function () {
-  var c = {"ms": "https://apps.microsoft.com/detail/9P35JKWJMMHL", "play": "", "base": "https://megashooterx.github.io/powder-wind/"}, q = new URLSearchParams(location.search), s = (q.get('s') || 'site').replace(/[^a-z0-9_-]/gi, '').slice(0, 24);
+  var c = {"ms": "https://apps.microsoft.com/detail/9P35JKWJMMHL", "play": "https://play.google.com/store/apps/details?id=br.com.praiamar.powderwind", "base": "https://megashooterx.github.io/powder-wind/"}, q = new URLSearchParams(location.search), s = (q.get('s') || 'site').replace(/[^a-z0-9_-]/gi, '').slice(0, 24);
   var ua = navigator.userAgent, l = (navigator.language || 'en').slice(0, 2).toLowerCase();
   var home = c.base + (l === 'pt' ? 'pt/' : l === 'es' ? 'es/' : '') + '#download', to = home;
   if (/Android/i.test(ua) && c.play) to = c.play + '&referrer=' + encodeURIComponent('utm_source=' + s + '&utm_medium=social');
